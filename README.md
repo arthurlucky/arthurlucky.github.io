@@ -4,7 +4,7 @@ Website publik untuk download APK **Mirai** dan halaman legal aplikasi Android.
 
 - Home / Download: https://arthurlucky.github.io/
 - Detail download: https://arthurlucky.github.io/download.html
-- APK langsung: https://github.com/arthurlucky/arthurlucky.github.io/releases/latest/download/mirai.apk
+- APK langsung: https://arthurlucky.github.io/downloads/mirai.apk
 - Metadata versi: https://arthurlucky.github.io/downloads/version.json
 - Kebijakan Privasi: https://arthurlucky.github.io/privacy.html
 - Syarat Layanan: https://arthurlucky.github.io/terms.html
@@ -15,18 +15,14 @@ Repo ini **publik** dan hanya berisi halaman statis. Jangan pernah menambahkan t
 
 ## Hosting
 
-Halaman dihosting dengan GitHub Pages dari branch `main`, folder root (`/`). File `.nojekyll` memastikan GitHub Pages menyajikan file statis tanpa pemrosesan Jekyll.
+Halaman dan APK dihosting langsung dengan GitHub Pages dari branch `main`, folder root (`/`). File `.nojekyll` memastikan GitHub Pages menyajikan file statis tanpa pemrosesan Jekyll.
 
-APK disimpan sebagai **release asset** di repo yang sama, bukan di dalam git. Link download memakai URL stabil:
-
-`https://github.com/arthurlucky/arthurlucky.github.io/releases/latest/download/mirai.apk`
-
-Jadi halaman tetap HTML statis di GitHub Pages, dan repo tidak membengkak oleh file APK 60 MB setiap build.
+APK disimpan di `downloads/mirai.apk`, jadi tombol download mengarah ke file yang sama dengan halaman. Tidak ada API, token, atau release asset yang perlu diurus.
 
 ## Cara update APK
 
 1. Build APK dari repo privat aplikasi.
-2. Buat release baru di repo ini (tag `mirai-20`, judul `Mirai 0.1.20`) dan upload asset dengan nama **`mirai.apk`**.
+2. Timpa `downloads/mirai.apk` dengan APK baru.
 3. Perbarui `downloads/version.json`:
    - `versionName`
    - `versionCode`
@@ -34,18 +30,18 @@ Jadi halaman tetap HTML statis di GitHub Pages, dan repo tidak membengkak oleh f
    - `sha256`
    - `publishedAt`
    - `notes` (array teks)
-4. Commit dan push hanya file kecil:
+4. Commit dan push:
 
 ```bash
 cd arthurlucky.github.io
-git add downloads/version.json
+git add downloads/mirai.apk downloads/version.json
 git commit -m "Update APK Mirai 0.1.20"
 git push origin main
 ```
 
 `download.js` akan mengecek `downloads/version.json` setiap halaman dibuka. Link download memakai `?v=versionCode` supaya browser tidak memakai APK lama dari cache. GitHub Pages biasanya memperbarui situs dalam 1–3 menit.
 
-Nama asset harus tetap `mirai.apk` supaya URL `releases/latest/download/mirai.apk` selalu valid. Release lama tidak perlu dihapus.
+Batas GitHub Pages: file maksimal 100 MB dan total situs maksimal 1 GB. APK Mirai sekitar 60 MB, jadi masih aman. Jangan menyimpan banyak versi APK sekaligus di repo; cukup satu file `downloads/mirai.apk`.
 
 ## Konfigurasi login email + Supabase
 

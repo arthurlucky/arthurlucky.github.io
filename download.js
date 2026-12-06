@@ -39,7 +39,7 @@
     setText("[data-package]", version.package);
     setText("[data-min-sdk]", version.minSdk ? `Android ${version.minSdk === 24 ? "7.0" : version.minSdk}+ (API ${version.minSdk})` : "");
 
-    const apk = version.apk || "https://github.com/arthurlucky/arthurlucky.github.io/releases/latest/download/mirai.apk";
+    const apk = version.apk || "downloads/mirai.apk";
     document.querySelectorAll("[data-download]").forEach((el) => {
       const separator = apk.includes("?") ? "&" : "?";
       el.setAttribute("href", `${apk}${separator}v=${encodeURIComponent(version.versionCode || version.versionName || "latest")}`);

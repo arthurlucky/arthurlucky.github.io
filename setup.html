@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e0e10">
+  <title>Setup Cepat — Mirai</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(28, 28, 33, 0.72);
+      margin: 14px 0;
+    }
+    .step-num {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 900;
+    }
+    .step h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .step p {
+      margin: 0 0 10px;
+      color: var(--dim);
+      font-size: 14px;
+    }
+    .step p:last-child { margin-bottom: 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #1a0a04;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      margin: 4px 6px 0 0;
+    }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      color: #ffd9c9;
+      font-size: 0.92em;
+      word-break: break-all;
+    }
+    .checklist {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    .checklist li { margin: 7px 0; color: #d5d5db; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo Mirai">
+        <span>Mirai</span>
+      </a>
+      <nav class="nav" aria-label="Navigasi">
+        <a href="privacy.html">Privasi</a>
+        <a href="terms.html">Ketentuan</a>
+        <a href="legal.html">Legal</a>
+        <a href="data-deletion.html">Hapus Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <p class="kicker">Setup cepat</p>
+      <h1>Login Google tanpa verifikasi domain.</h1>
+      <p>
+        Ini jalur paling simpel untuk penggunaan pribadi. Tidak perlu Search Console,
+        tidak perlu publish OAuth, tidak perlu verifikasi domain.
+      </p>
+    </div>
+
+    <div class="note">
+      <strong>Intinya:</strong> kosongkan bagian domain di Google Cloud, tetap di mode
+      <strong>Testing</strong>, lalu tambahkan Gmail kamu sebagai test user. Selesai.
+      Nanti kalau mau dipakai publik, baru urus verifikasi domain.
+    </div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <h2>Google Cloud — Branding</h2>
+        <p>
+          Buka halaman Branding. Isi hanya <strong>App name</strong>, <strong>User support email</strong>,
+          dan <strong>Developer contact email</strong>. Kosongkan:
+        </p>
+        <ul class="checklist">
+          <li><strong>Authorized domains</strong> — kosongkan</li>
+          <li><strong>Application home page</strong> — kosongkan</li>
+          <li><strong>Privacy policy</strong> — kosongkan</li>
+          <li><strong>Terms of service</strong> — kosongkan</li>
+        </ul>
+        <p>Klik <strong>Save</strong>. Kalau ada chip <code>arthurlucky.github.io</code>, hapus dulu.</p>
+        <a class="btn" href="https://console.cloud.google.com/auth/branding?project=547585960665" target="_blank" rel="noopener noreferrer">Buka Branding</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <h2>Google Cloud — Audience</h2>
+        <p>
+          Pastikan statusnya <strong>Testing</strong>, lalu tambahkan Gmail kamu sebagai
+          <strong>Test user</strong>. Ini cukup untuk login sendiri.
+        </p>
+        <a class="btn" href="https://console.cloud.google.com/auth/audience?project=547585960665" target="_blank" rel="noopener noreferrer">Buka Audience</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <h2>Supabase — Google Provider</h2>
+        <p>
+          Aktifkan Google, lalu tempel <strong>Client ID</strong> dan <strong>Client Secret</strong>
+          dari Web application client. Secret jangan dimasukkan ke aplikasi.
+        </p>
+        <p>
+          Pastikan Authorized redirect URI di Google Cloud berisi:
+          <br><code>https://cngweytlpcfxkxlnilun.supabase.co/auth/v1/callback</code>
+        </p>
+        <a class="btn" href="https://supabase.com/dashboard/project/cngweytlpcfxkxlnilun/auth/providers" target="_blank" rel="noopener noreferrer">Buka Providers</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <h2>Supabase — URL Configuration</h2>
+        <p>Isi:</p>
+        <ul class="checklist">
+          <li><strong>Site URL</strong>: <code>https://arthurlucky.github.io/</code></li>
+          <li><strong>Redirect URLs</strong>: <code>io.supabase.mirai://login-callback</code></li>
+        </ul>
+        <p>Jangan masukkan callback Supabase ke Redirect URLs. Itu untuk Google Cloud.</p>
+        <a class="btn" href="https://supabase.com/dashboard/project/cngweytlpcfxkxlnilun/auth/url-configuration" target="_blank" rel="noopener noreferrer">Buka URL Configuration</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div>
+        <h2>Supabase — SQL Editor</h2>
+        <p>
+          Jalankan isi <code>supabase/schema.sql</code> dari repo aplikasi. Ini membuat tabel
+          <code>profiles</code>, <code>history</code>, dan <code>favorites</code>.
+        </p>
+        <a class="btn" href="https://supabase.com/dashboard/project/cngweytlpcfxkxlnilun/sql/new" target="_blank" rel="noopener noreferrer">Buka SQL Editor</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div>
+        <h2>Tes login</h2>
+        <p>
+          Buka aplikasi Mirai build-11, pilih <strong>Login dengan Google</strong>. Kalau muncul
+          peringatan “Google hasn’t verified this app”, pilih <strong>Advanced</strong> →
+          <strong>Go to Mirai (unsafe)</strong> → <strong>Continue</strong>. Itu normal di mode Testing.
+        </p>
+        <p>
+          Tidak perlu build ulang. Build-11 sudah memakai flow Supabase OAuth ini.
+        </p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Kalau nanti mau publik:</strong> baru verifikasi <code>arthurlucky.github.io</code>
+      di Search Console, isi branding dengan halaman legal, dan publish OAuth.
+      Halaman legalnya sudah siap:
+      <a href="index.html">Pusat Legal Mirai</a>.
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Mirai. Dibuat oleh Arthur / arthurlucky.</span>
+      <span>
+        <a href="privacy.html">Privasi</a> ·
+        <a href="terms.html">Ketentuan</a> ·
+        <a href="legal.html">Legal</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

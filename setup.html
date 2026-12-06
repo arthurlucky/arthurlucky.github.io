@@ -93,111 +93,82 @@
   <main class="wrap">
     <div class="page-head">
       <p class="kicker">Setup cepat</p>
-      <h1>Login Google tanpa verifikasi domain.</h1>
+      <h1>Login email tanpa Google dan tanpa domain.</h1>
       <p>
-        Ini jalur paling simpel untuk penggunaan pribadi. Tidak perlu Search Console,
-        tidak perlu publish OAuth, tidak perlu verifikasi domain.
+        Ini jalur paling simpel untuk penggunaan pribadi. Tidak perlu Google Cloud,
+        tidak perlu Search Console, tidak perlu verifikasi domain.
       </p>
     </div>
 
     <div class="note">
-      <strong>Intinya:</strong> kosongkan bagian domain di Google Cloud, tetap di mode
-      <strong>Testing</strong>, lalu tambahkan Gmail kamu sebagai test user. Selesai.
-      Nanti kalau mau dipakai publik, baru urus verifikasi domain.
+      <strong>Intinya:</strong> aktifkan provider <strong>Email</strong> di Supabase,
+      jalankan schema, lalu daftar di aplikasi dengan email dan kata sandi. Selesai.
     </div>
 
     <div class="step">
       <div class="step-num">1</div>
       <div>
-        <h2>Google Cloud — Branding</h2>
+        <h2>Supabase — Provider Email</h2>
         <p>
-          Buka halaman Branding. Isi hanya <strong>App name</strong>, <strong>User support email</strong>,
-          dan <strong>Developer contact email</strong>. Kosongkan:
-        </p>
-        <ul class="checklist">
-          <li><strong>Authorized domains</strong> — kosongkan</li>
-          <li><strong>Application home page</strong> — kosongkan</li>
-          <li><strong>Privacy policy</strong> — kosongkan</li>
-          <li><strong>Terms of service</strong> — kosongkan</li>
-        </ul>
-        <p>Klik <strong>Save</strong>. Kalau ada chip <code>arthurlucky.github.io</code>, hapus dulu.</p>
-        <a class="btn" href="https://console.cloud.google.com/auth/branding?project=547585960665" target="_blank" rel="noopener noreferrer">Buka Branding</a>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">2</div>
-      <div>
-        <h2>Google Cloud — Audience</h2>
-        <p>
-          Pastikan statusnya <strong>Testing</strong>, lalu tambahkan Gmail kamu sebagai
-          <strong>Test user</strong>. Ini cukup untuk login sendiri.
-        </p>
-        <a class="btn" href="https://console.cloud.google.com/auth/audience?project=547585960665" target="_blank" rel="noopener noreferrer">Buka Audience</a>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">3</div>
-      <div>
-        <h2>Supabase — Google Provider</h2>
-        <p>
-          Aktifkan Google, lalu tempel <strong>Client ID</strong> dan <strong>Client Secret</strong>
-          dari Web application client. Secret jangan dimasukkan ke aplikasi.
+          Buka halaman Providers, lalu pastikan <strong>Email</strong> aktif.
+          Untuk login langsung tanpa email konfirmasi, matikan <strong>Confirm email</strong>.
         </p>
         <p>
-          Pastikan Authorized redirect URI di Google Cloud berisi:
-          <br><code>https://cngweytlpcfxkxlnilun.supabase.co/auth/v1/callback</code>
+          Kalau <strong>Confirm email</strong> tetap aktif, pengguna harus membuka link
+          konfirmasi di inbox sebelum bisa masuk.
         </p>
         <a class="btn" href="https://supabase.com/dashboard/project/cngweytlpcfxkxlnilun/auth/providers" target="_blank" rel="noopener noreferrer">Buka Providers</a>
       </div>
     </div>
 
     <div class="step">
-      <div class="step-num">4</div>
-      <div>
-        <h2>Supabase — URL Configuration</h2>
-        <p>Isi:</p>
-        <ul class="checklist">
-          <li><strong>Site URL</strong>: <code>https://arthurlucky.github.io/</code></li>
-          <li><strong>Redirect URLs</strong>: <code>io.supabase.mirai://login-callback</code></li>
-        </ul>
-        <p>Jangan masukkan callback Supabase ke Redirect URLs. Itu untuk Google Cloud.</p>
-        <a class="btn" href="https://supabase.com/dashboard/project/cngweytlpcfxkxlnilun/auth/url-configuration" target="_blank" rel="noopener noreferrer">Buka URL Configuration</a>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step-num">5</div>
+      <div class="step-num">2</div>
       <div>
         <h2>Supabase — SQL Editor</h2>
         <p>
           Jalankan isi <code>supabase/schema.sql</code> dari repo aplikasi. Ini membuat tabel
-          <code>profiles</code>, <code>history</code>, dan <code>favorites</code>.
+          <code>profiles</code>, <code>history</code>, dan <code>favorites</code>, plus bucket
+          <code>avatars</code>.
         </p>
         <a class="btn" href="https://supabase.com/dashboard/project/cngweytlpcfxkxlnilun/sql/new" target="_blank" rel="noopener noreferrer">Buka SQL Editor</a>
       </div>
     </div>
 
     <div class="step">
-      <div class="step-num">6</div>
+      <div class="step-num">3</div>
       <div>
-        <h2>Tes login</h2>
+        <h2>Daftar di aplikasi</h2>
         <p>
-          Buka aplikasi Mirai build-11, pilih <strong>Login dengan Google</strong>. Kalau muncul
-          peringatan “Google hasn’t verified this app”, pilih <strong>Advanced</strong> →
-          <strong>Go to Mirai (unsafe)</strong> → <strong>Continue</strong>. Itu normal di mode Testing.
+          Unduh APK terbaru, buka Mirai, pilih tab <strong>Daftar</strong>, lalu isi nama,
+          email, dan kata sandi. Setelah akun dibuat, kamu langsung masuk.
+        </p>
+        <a class="btn" href="https://github.com/arthurlucky/mirai/releases/latest" target="_blank" rel="noopener noreferrer">Unduh APK terbaru</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <h2>Kalau pakai konfirmasi email</h2>
+        <p>
+          Cek inbox setelah mendaftar, lalu klik link konfirmasi. Setelah itu kembali ke
+          aplikasi dan masuk dengan email dan kata sandi yang sama.
         </p>
         <p>
-          Tidak perlu build ulang. Build-11 sudah memakai flow Supabase OAuth ini.
+          Tambahkan <code>io.supabase.mirai://login-callback</code> di
+          <strong>Authentication → URL Configuration → Redirect URLs</strong> supaya link
+          konfirmasi bisa kembali ke aplikasi.
+        </p>
+        <p>
+          Email bawaan Supabase punya batas pengiriman. Kalau email tidak datang, matikan
+          <strong>Confirm email</strong> atau atur SMTP sendiri di Supabase.
         </p>
       </div>
     </div>
 
     <div class="note">
-      <strong>Kalau nanti mau publik:</strong> baru verifikasi <code>arthurlucky.github.io</code>
-      di Search Console, isi branding dengan halaman legal, dan publish OAuth.
-      Halaman legalnya sudah siap:
+      <strong>Tidak perlu:</strong> Google Cloud OAuth, Search Console, authorized domain,
+      atau halaman privacy/terms di Google Cloud. Halaman legal tetap tersedia di
       <a href="index.html">Pusat Legal Mirai</a>.
     </div>
   </main>

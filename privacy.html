@@ -40,9 +40,9 @@
       </p>
 
       <div class="note">
-        <strong>Ringkasan:</strong> Kami memakai Google Sign-In untuk membuat akun, menyimpan
-        profil dan data tontonan di Supabase agar bisa tersinkron, dan tidak menjual data
-        pengguna. Kamu dapat meminta penghapusan data melalui halaman
+        <strong>Ringkasan:</strong> Kami memakai akun email dan kata sandi untuk membuat akun,
+        menyimpan profil dan data tontonan di Supabase agar bisa tersinkron, dan tidak menjual
+        data pengguna. Kamu dapat meminta penghapusan data melalui halaman
         <a href="data-deletion.html">Penghapusan Data</a>.
       </div>
 
@@ -60,8 +60,8 @@
           </thead>
           <tbody>
             <tr>
-              <td>Identitas akun Google</td>
-              <td>Nama tampilan, alamat email, URL foto profil Google, ID pengguna Google</td>
+              <td>Identitas akun</td>
+              <td>Nama tampilan, alamat email, dan ID pengguna Supabase</td>
               <td>Login, pembuatan akun, dan identifikasi pemilik data</td>
             </tr>
             <tr>
@@ -95,22 +95,22 @@
 
       <p>
         Kami tidak meminta nomor telepon, alamat rumah, lokasi presisi, kontak, atau data
-        pembayaran. Mirai tidak menampilkan iklan bertarget dan tidak menggunakan data Google
+        pembayaran. Mirai tidak menampilkan iklan bertarget dan tidak menggunakan data akun
         untuk keperluan periklanan.
       </p>
 
-      <h2>2. Login dengan Google</h2>
+      <h2>2. Akun email dan kata sandi</h2>
       <p>
-        Mirai menggunakan <strong>Google Sign-In</strong> untuk autentikasi. Saat kamu login,
-        Google dapat membagikan nama, alamat email, dan foto profil dasar kepada Mirai. Kami
-        menggunakan data tersebut hanya untuk membuat dan mengelola akun Mirai, menampilkan
+        Mirai menggunakan <strong>Supabase Auth</strong> untuk autentikasi dengan email dan kata
+        sandi. Saat kamu mendaftar, kamu memberikan nama tampilan, alamat email, dan kata sandi.
+        Kata sandi diproses oleh Supabase dan tidak disimpan sebagai teks polos di aplikasi.
+        Kami menggunakan data akun hanya untuk membuat dan mengelola akun Mirai, menampilkan
         profil, dan menghubungkan data cloud milikmu.
       </p>
       <p>
-        Penggunaan informasi yang diterima dari Google APIs oleh Mirai mengikuti
-        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
-        termasuk persyaratan Limited Use. Kami tidak menjual data Google, tidak menggunakannya
-        untuk iklan, dan tidak membagikannya kepada pihak ketiga kecuali dijelaskan di kebijakan ini.
+        Kami tidak meminta akses ke Gmail, Google Drive, kontak, atau layanan Google lainnya.
+        Kami tidak menjual data akun, tidak menggunakannya untuk iklan, dan tidak membagikannya
+        kepada pihak ketiga kecuali dijelaskan di kebijakan ini.
       </p>
 
       <h2>3. Penyimpanan dan pemrosesan data</h2>
@@ -121,15 +121,15 @@
         cepat dan dapat digunakan saat koneksi bermasalah.
       </p>
       <p>
-        Infrastruktur Supabase dan Google dapat berada di luar Indonesia. Dengan menggunakan
-        Mirai, kamu memahami bahwa data dapat diproses di negara tempat penyedia layanan
-        tersebut beroperasi, dengan perlindungan yang wajar sesuai ketentuan penyedia.
+        Infrastruktur Supabase dapat berada di luar Indonesia. Dengan menggunakan Mirai, kamu
+        memahami bahwa data dapat diproses di negara tempat penyedia layanan tersebut beroperasi,
+        dengan perlindungan yang wajar sesuai ketentuan penyedia.
       </p>
 
       <h2>4. Dasar pemrosesan</h2>
       <ul>
         <li><strong>Pelaksanaan layanan:</strong> memproses data yang diperlukan untuk login, profil, riwayat, dan koleksi.</li>
-        <li><strong>Persetujuan:</strong> saat kamu memilih login Google atau mengunggah foto profil.</li>
+        <li><strong>Persetujuan:</strong> saat kamu membuat akun atau mengunggah foto profil.</li>
         <li><strong>Kepentingan sah:</strong> menjaga keamanan, mencegah penyalahgunaan, dan memperbaiki layanan.</li>
         <li><strong>Kewajiban hukum:</strong> jika kami diwajibkan memproses atau menyimpan data oleh hukum yang berlaku.</li>
       </ul>
@@ -137,8 +137,7 @@
       <h2>5. Pembagian data</h2>
       <p>Kami tidak menjual atau menyewakan data pengguna. Data dapat dibagikan hanya kepada:</p>
       <ul>
-        <li><strong>Google</strong>, untuk autentikasi akun dan layanan yang kamu pilih.</li>
-        <li><strong>Supabase</strong>, sebagai penyedia database dan penyimpanan file.</li>
+        <li><strong>Supabase</strong>, sebagai penyedia autentikasi, database, dan penyimpanan file.</li>
         <li><strong>Penyedia konten pihak ketiga</strong>, sejauh diperlukan untuk menampilkan katalog atau tautan konten yang kamu akses.</li>
         <li><strong>Otoritas yang berwenang</strong>, jika diwajibkan oleh hukum atau untuk melindungi hak dan keamanan.</li>
         <li><strong>GitHub</strong>, sebagai penyedia hosting halaman legal ini; GitHub dapat mencatat data teknis seperti alamat IP sesuai kebijakan privasinya.</li>
@@ -163,7 +162,7 @@
         Kami menggunakan koneksi HTTPS, kontrol akses berbasis pengguna (Row Level Security),
         dan pembatasan akses data agar setiap pengguna hanya dapat mengakses datanya sendiri.
         Meskipun demikian, tidak ada sistem yang sepenuhnya bebas risiko. Kamu tetap bertanggung
-        jawab menjaga keamanan akun Google dan perangkatmu.
+        jawab menjaga kerahasiaan kata sandi dan keamanan perangkatmu.
       </p>
 
       <h2>8. Hak kamu</h2>

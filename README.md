@@ -26,65 +26,36 @@ git push origin main
 
 GitHub Pages biasanya memperbarui situs dalam 1–3 menit.
 
-## Konfigurasi OAuth Google + Supabase
+## Konfigurasi login email + Supabase
 
-### 1. Google Cloud Console
+Aplikasi Mirai memakai **email + kata sandi** melalui Supabase Auth. Tidak ada Google OAuth,
+tidak perlu Google Cloud, dan tidak perlu verifikasi domain.
 
-Buat OAuth client dengan tipe **Web application**:
+### 1. Supabase → Authentication → Providers → Email
 
-- **Authorized JavaScript origins** (opsional): `https://arthurlucky.github.io`
-- **Authorized redirect URIs**:
-  - `https://cngweytlpcfxkxlnilun.supabase.co/auth/v1/callback`
+- Aktifkan **Email provider**.
+- Untuk login langsung tanpa email konfirmasi, matikan **Confirm email**.
+- Kalau **Confirm email** tetap aktif, pengguna harus membuka link konfirmasi sebelum masuk.
+  Email bawaan Supabase punya batas pengiriman; atur SMTP sendiri untuk produksi.
 
-Salin **Client ID** dan **Client Secret** dari client Web tersebut.
-
-> Client ID Android tidak memiliki client secret. Supabase membutuhkan client Web + secret.
-
-### 2. Supabase → Authentication → Providers → Google
-
-- Aktifkan Google.
-- Isi **Client ID** dan **Client Secret** dari client Web.
-- Callback URL yang ditampilkan Supabase adalah:
-  `https://cngweytlpcfxkxlnilun.supabase.co/auth/v1/callback`
-  URL ini harus sama dengan Authorized redirect URI di Google Cloud.
-
-### 3. Supabase → Authentication → URL Configuration
+### 2. Supabase → Authentication → URL Configuration
 
 - **Site URL**: `https://arthurlucky.github.io/`
 - **Redirect URLs**:
   - `io.supabase.mirai://login-callback`
 
-Jangan masukkan `https://cngweytlpcfxkxlnilun.supabase.co/auth/v1/callback` ke Redirect URLs Supabase. URL itu adalah redirect Google → Supabase, bukan redirect akhir ke aplikasi.
+Redirect URL dipakai kalau fitur konfirmasi email atau reset kata sandi diaktifkan.
 
-Alur login:
+### 3. Supabase → SQL Editor
 
-```
-Aplikasi → Google OAuth → Supabase callback → io.supabase.mirai://login-callback
-```
+Jalankan `supabase/schema.sql` dari repo aplikasi. File itu membuat tabel `profiles`,
+`history`, `favorites`, bucket `avatars`, dan RLS.
 
-### 4. Google OAuth consent screen
+### 4. Tes
 
-Isi minimal:
-
-- App name: `Mirai`
-- User support email: email Google kamu
-- App homepage: `https://arthurlucky.github.io/`
-- Privacy policy: `https://arthurlucky.github.io/privacy.html`
-- Terms of service: `https://arthurlucky.github.io/terms.html`
-- Authorized domain: `arthurlucky.github.io`
-- Developer contact email: email Google kamu
-- Scopes: `openid`, `email`, `profile`
-
-Untuk penggunaan pribadi, cara tercepat adalah tetap di mode **Testing** dan tambahkan Gmail kamu sebagai **Test user**. Untuk publik, lakukan publish + brand verification.
-
-### 5. Verifikasi domain di Google Search Console
-
-1. Buka https://search.google.com/search-console
-2. Tambahkan properti **URL prefix**: `https://arthurlucky.github.io/`
-3. Pilih verifikasi dengan **HTML file** atau **HTML tag**.
-4. Jika memakai HTML file, letakkan file `googleXXXXXXXX.html` di root repo ini, commit, dan push.
-5. Jika memakai HTML tag, tambahkan meta tag dari Google ke `<head>` di `index.html`.
-6. Setelah terverifikasi, kembali ke OAuth consent screen dan tambahkan `arthurlucky.github.io` sebagai authorized domain.
+Buka aplikasi, pilih tab **Daftar**, lalu isi nama, email, dan kata sandi. Kalau
+**Confirm email** dimatikan, akun langsung aktif. Kalau aktif, cek inbox lalu klik
+link konfirmasi sebelum masuk.
 
 ## Catatan keamanan
 

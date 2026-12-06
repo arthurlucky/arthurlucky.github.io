@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kebijakan Privasi aplikasi Mirai.">
+  <meta name="theme-color" content="#0e0e10">
+  <title>Kebijakan Privasi — Mirai</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo Mirai">
+        <span>Mirai</span>
+      </a>
+      <nav class="nav" aria-label="Navigasi legal">
+        <a href="privacy.html" aria-current="page">Privasi</a>
+        <a href="terms.html">Ketentuan</a>
+        <a href="legal.html">Legal</a>
+        <a href="data-deletion.html">Hapus Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="back" href="index.html">← Kembali ke Pusat Legal</a>
+    <div class="page-head">
+      <h1>Kebijakan Privasi</h1>
+      <p>Berlaku sejak 6 Desember 2026 · Terakhir diperbarui 6 Desember 2026</p>
+    </div>
+
+    <article class="prose">
+      <p>
+        Kebijakan Privasi ini menjelaskan bagaimana <strong>Mirai</strong> (“Mirai”, “aplikasi”,
+        “kami”) memproses informasi saat kamu menggunakan aplikasi Android Mirai dan halaman
+        legal ini. Dengan menggunakan Mirai, kamu menyetujui praktik yang dijelaskan di sini.
+      </p>
+
+      <div class="note">
+        <strong>Ringkasan:</strong> Kami memakai Google Sign-In untuk membuat akun, menyimpan
+        profil dan data tontonan di Supabase agar bisa tersinkron, dan tidak menjual data
+        pengguna. Kamu dapat meminta penghapusan data melalui halaman
+        <a href="data-deletion.html">Penghapusan Data</a>.
+      </div>
+
+      <h2>1. Informasi yang kami proses</h2>
+      <p>Bergantung pada fitur yang kamu gunakan, kami dapat memproses data berikut:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kategori</th>
+              <th>Contoh data</th>
+              <th>Tujuan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Identitas akun Google</td>
+              <td>Nama tampilan, alamat email, URL foto profil Google, ID pengguna Google</td>
+              <td>Login, pembuatan akun, dan identifikasi pemilik data</td>
+            </tr>
+            <tr>
+              <td>Profil Mirai</td>
+              <td>Nama tampilan, username, bio, avatar, banner, title, badge, preferensi tampilan</td>
+              <td>Menampilkan profil dan menyinkronkan pengaturan antar perangkat</td>
+            </tr>
+            <tr>
+              <td>Foto profil yang diunggah</td>
+              <td>Gambar yang kamu pilih dari galeri atau kamera</td>
+              <td>Menyimpan foto profil di cloud agar tersedia di perangkat lain</td>
+            </tr>
+            <tr>
+              <td>Aktivitas menonton</td>
+              <td>Judul, episode, waktu tonton, poster, status tontonan</td>
+              <td>Riwayat tontonan, lanjut menonton, dan progres level</td>
+            </tr>
+            <tr>
+              <td>Koleksi dan favorit</td>
+              <td>Daftar anime/donghua yang disimpan atau difavoritkan</td>
+              <td>Menampilkan koleksi dan menyinkronkannya antar perangkat</td>
+            </tr>
+            <tr>
+              <td>Data teknis terbatas</td>
+              <td>Token sesi, waktu sinkronisasi, dan log kesalahan aplikasi</td>
+              <td>Menjaga sesi login, keamanan, dan memperbaiki bug</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Kami tidak meminta nomor telepon, alamat rumah, lokasi presisi, kontak, atau data
+        pembayaran. Mirai tidak menampilkan iklan bertarget dan tidak menggunakan data Google
+        untuk keperluan periklanan.
+      </p>
+
+      <h2>2. Login dengan Google</h2>
+      <p>
+        Mirai menggunakan <strong>Google Sign-In</strong> untuk autentikasi. Saat kamu login,
+        Google dapat membagikan nama, alamat email, dan foto profil dasar kepada Mirai. Kami
+        menggunakan data tersebut hanya untuk membuat dan mengelola akun Mirai, menampilkan
+        profil, dan menghubungkan data cloud milikmu.
+      </p>
+      <p>
+        Penggunaan informasi yang diterima dari Google APIs oleh Mirai mengikuti
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+        termasuk persyaratan Limited Use. Kami tidak menjual data Google, tidak menggunakannya
+        untuk iklan, dan tidak membagikannya kepada pihak ketiga kecuali dijelaskan di kebijakan ini.
+      </p>
+
+      <h2>3. Penyimpanan dan pemrosesan data</h2>
+      <p>
+        Data cloud Mirai disimpan menggunakan layanan <strong>Supabase</strong>, yang menyediakan
+        database dan penyimpanan file. Foto profil disimpan di bucket penyimpanan Supabase.
+        Data juga dapat disimpan sementara di perangkatmu (cache lokal) agar aplikasi tetap
+        cepat dan dapat digunakan saat koneksi bermasalah.
+      </p>
+      <p>
+        Infrastruktur Supabase dan Google dapat berada di luar Indonesia. Dengan menggunakan
+        Mirai, kamu memahami bahwa data dapat diproses di negara tempat penyedia layanan
+        tersebut beroperasi, dengan perlindungan yang wajar sesuai ketentuan penyedia.
+      </p>
+
+      <h2>4. Dasar pemrosesan</h2>
+      <ul>
+        <li><strong>Pelaksanaan layanan:</strong> memproses data yang diperlukan untuk login, profil, riwayat, dan koleksi.</li>
+        <li><strong>Persetujuan:</strong> saat kamu memilih login Google atau mengunggah foto profil.</li>
+        <li><strong>Kepentingan sah:</strong> menjaga keamanan, mencegah penyalahgunaan, dan memperbaiki layanan.</li>
+        <li><strong>Kewajiban hukum:</strong> jika kami diwajibkan memproses atau menyimpan data oleh hukum yang berlaku.</li>
+      </ul>
+
+      <h2>5. Pembagian data</h2>
+      <p>Kami tidak menjual atau menyewakan data pengguna. Data dapat dibagikan hanya kepada:</p>
+      <ul>
+        <li><strong>Google</strong>, untuk autentikasi akun dan layanan yang kamu pilih.</li>
+        <li><strong>Supabase</strong>, sebagai penyedia database dan penyimpanan file.</li>
+        <li><strong>Penyedia konten pihak ketiga</strong>, sejauh diperlukan untuk menampilkan katalog atau tautan konten yang kamu akses.</li>
+        <li><strong>Otoritas yang berwenang</strong>, jika diwajibkan oleh hukum atau untuk melindungi hak dan keamanan.</li>
+        <li><strong>GitHub</strong>, sebagai penyedia hosting halaman legal ini; GitHub dapat mencatat data teknis seperti alamat IP sesuai kebijakan privasinya.</li>
+      </ul>
+
+      <h2>6. Penyimpanan dan retensi</h2>
+      <p>
+        Data cloud disimpan selama akun Mirai masih digunakan atau sampai kamu meminta
+        penghapusan. Setelah permintaan penghapusan yang valid, kami akan menghapus data
+        terkait dalam waktu maksimal 30 hari, kecuali kami diwajibkan menyimpannya lebih lama
+        oleh hukum. Salinan cadangan (backup) dapat bertahan hingga 90 hari sebelum terhapus
+        secara otomatis.
+      </p>
+      <p>
+        Data lokal di perangkat dapat dihapus dengan menghapus data aplikasi melalui pengaturan
+        Android atau dengan menghapus aplikasi. Menghapus aplikasi tidak otomatis menghapus data
+        cloud; gunakan halaman <a href="data-deletion.html">Penghapusan Data</a> untuk itu.
+      </p>
+
+      <h2>7. Keamanan</h2>
+      <p>
+        Kami menggunakan koneksi HTTPS, kontrol akses berbasis pengguna (Row Level Security),
+        dan pembatasan akses data agar setiap pengguna hanya dapat mengakses datanya sendiri.
+        Meskipun demikian, tidak ada sistem yang sepenuhnya bebas risiko. Kamu tetap bertanggung
+        jawab menjaga keamanan akun Google dan perangkatmu.
+      </p>
+
+      <h2>8. Hak kamu</h2>
+      <p>Sejauh diizinkan oleh hukum yang berlaku, kamu berhak untuk:</p>
+      <ul>
+        <li>Meminta akses terhadap data yang kami simpan tentangmu.</li>
+        <li>Meminta koreksi data yang tidak akurat.</li>
+        <li>Meminta penghapusan data akun dan data cloud.</li>
+        <li>Menarik persetujuan untuk pemrosesan yang berbasis persetujuan.</li>
+        <li>Mengajukan keberatan terhadap pemrosesan tertentu.</li>
+      </ul>
+      <p>
+        Untuk mengajukan permintaan, gunakan halaman <a href="data-deletion.html">Penghapusan Data</a>
+        atau hubungi pengembang melalui <a href="https://github.com/arthurlucky" target="_blank" rel="noopener noreferrer">GitHub arthurlucky</a>.
+        Kami dapat meminta verifikasi akun sebelum memproses permintaan.
+      </p>
+
+      <h2>9. Anak-anak</h2>
+      <p>
+        Mirai tidak ditujukan untuk anak di bawah usia 13 tahun. Kami tidak dengan sengaja
+        mengumpulkan data pribadi anak di bawah 13 tahun. Jika kamu mengetahui bahwa seorang
+        anak memberikan data kepada kami, hubungi kami agar data tersebut dapat dihapus.
+      </p>
+
+      <h2>10. Cookie dan teknologi serupa</h2>
+      <p>
+        Aplikasi Android Mirai tidak menggunakan cookie iklan. Aplikasi menggunakan penyimpanan
+        lokal perangkat untuk cache dan preferensi. Halaman legal ini dihosting di GitHub Pages
+        dan tidak memasang cookie pelacakan dari pihak kami; GitHub dapat memproses log akses
+        teknis sesuai kebijakan privasinya.
+      </p>
+
+      <h2>11. Perubahan kebijakan</h2>
+      <p>
+        Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Versi terbaru akan
+        selalu tersedia di halaman ini dengan tanggal pembaruan. Perubahan material akan
+        diumumkan melalui aplikasi atau halaman ini sebelum berlaku.
+      </p>
+
+      <h2>12. Kontak</h2>
+      <p>
+        Pertanyaan tentang privasi atau permintaan terkait data dapat disampaikan melalui
+        <a href="https://github.com/arthurlucky" target="_blank" rel="noopener noreferrer">GitHub arthurlucky</a>
+        atau halaman <a href="data-deletion.html">Penghapusan Data</a>.
+      </p>
+
+      <hr>
+      <p class="small muted">
+        Dokumen ini disusun untuk aplikasi Mirai. Jika kamu memerlukan salinan dalam format lain,
+        silakan hubungi pengembang.
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Mirai. Dibuat oleh Arthur / arthurlucky.</span>
+      <span>
+        <a href="privacy.html">Privasi</a> ·
+        <a href="terms.html">Ketentuan</a> ·
+        <a href="legal.html">Legal</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

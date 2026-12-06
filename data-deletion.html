@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cara meminta penghapusan data akun dan data cloud aplikasi Mirai.">
+  <meta name="theme-color" content="#0e0e10">
+  <title>Penghapusan Data — Mirai</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo Mirai">
+        <span>Mirai</span>
+      </a>
+      <nav class="nav" aria-label="Navigasi legal">
+        <a href="privacy.html">Privasi</a>
+        <a href="terms.html">Ketentuan</a>
+        <a href="legal.html">Legal</a>
+        <a href="data-deletion.html" aria-current="page">Hapus Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a class="back" href="index.html">← Kembali ke Pusat Legal</a>
+    <div class="page-head">
+      <h1>Penghapusan Data</h1>
+      <p>Berlaku sejak 6 Desember 2026 · Terakhir diperbarui 6 Desember 2026</p>
+    </div>
+
+    <article class="prose">
+      <p>
+        Kamu dapat meminta penghapusan data akun Mirai dan data cloud yang terkait. Halaman ini
+        menjelaskan data apa yang dihapus, cara mengajukan permintaan, dan apa yang terjadi setelahnya.
+      </p>
+
+      <div class="note">
+        <strong>Penting:</strong> Jangan pernah mengirim kata sandi, kode OTP, token akses, atau
+        dokumen sensitif melalui issue publik. Kami tidak akan pernah meminta kata sandi Google-mu.
+      </div>
+
+      <h2>1. Data yang akan dihapus</h2>
+      <p>Setelah permintaan terverifikasi, kami akan menghapus data cloud berikut:</p>
+      <ul>
+        <li>Profil Mirai: nama tampilan, username, bio, title, badge, dan preferensi profil.</li>
+        <li>Foto profil yang diunggah ke penyimpanan Supabase.</li>
+        <li>Riwayat tontonan dan progres menonton.</li>
+        <li>Daftar koleksi dan favorit.</li>
+        <li>Data akun Mirai yang terhubung dengan identitas Google yang kamu gunakan.</li>
+      </ul>
+      <p>
+        Data lokal di perangkat (cache dan preferensi) tidak dapat dihapus dari jarak jauh. Kamu
+        dapat menghapusnya sendiri dengan membuka <strong>Pengaturan Android → Aplikasi → Mirai →
+        Penyimpanan → Hapus data</strong>, atau dengan menghapus aplikasi.
+      </p>
+
+      <h2>2. Cara mengajukan permintaan</h2>
+      <ol>
+        <li>
+          Buka halaman issue GitHub berikut:
+          <a href="https://github.com/arthurlucky/arthurlucky.github.io/issues/new?title=Permintaan%20Penghapusan%20Data%20Mirai&body=Halo%2C%20saya%20ingin%20menghapus%20data%20akun%20Mirai%20saya.%20Saya%20memahami%20bahwa%20saya%20tidak%20boleh%20mencantumkan%20kata%20sandi%2C%20OTP%2C%20token%2C%20atau%20data%20sensitif%20di%20issue%20publik." target="_blank" rel="noopener noreferrer">Buat permintaan penghapusan data</a>.
+        </li>
+        <li>
+          Tulis bahwa kamu ingin menghapus data Mirai. Jangan cantumkan email, nomor telepon,
+          atau data pribadi lain di issue publik.
+        </li>
+        <li>
+          Kami akan membalas untuk mengatur verifikasi kepemilikan akun melalui kanal yang sesuai.
+          Kami dapat meminta bukti bahwa kamu memang pemilik akun yang dimaksud.
+        </li>
+        <li>
+          Setelah terverifikasi, kami akan memproses penghapusan data cloud dalam waktu maksimal
+          30 hari.
+        </li>
+      </ol>
+
+      <h2>3. Mencabut akses Google</h2>
+      <p>
+        Kamu juga dapat mencabut akses Mirai dari akun Google-mu melalui
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account → Keamanan → Akses pihak ketiga</a>.
+        Mencabut akses akan mencegah Mirai menggunakan login Google, tetapi tidak otomatis menghapus
+        data yang sudah tersimpan di cloud. Gunakan langkah di atas untuk menghapus data cloud.
+      </p>
+
+      <h2>4. Waktu pemrosesan</h2>
+      <p>
+        Kami menargetkan konfirmasi permintaan dalam 7 hari kerja dan penghapusan data dalam
+        maksimal 30 hari setelah verifikasi. Salinan cadangan (backup) dapat bertahan hingga
+        90 hari sebelum terhapus secara otomatis. Kami dapat menyimpan data lebih lama jika
+        diwajibkan oleh hukum atau untuk menyelesaikan sengketa.
+      </p>
+
+      <h2>5. Data yang mungkin tetap ada</h2>
+      <p>
+        Beberapa data mungkin tidak langsung hilang dari catatan teknis, misalnya log keamanan
+        yang diperlukan untuk mencegah penyalahgunaan, atau data anonim yang tidak lagi dapat
+        dihubungkan dengan kamu. Data pihak ketiga (misalnya riwayat akses di Google atau log
+        hosting GitHub) diatur oleh kebijakan penyedia masing-masing.
+      </p>
+
+      <h2>6. Kontak</h2>
+      <p>
+        Jika kamu tidak dapat menggunakan GitHub atau memiliki pertanyaan tentang penghapusan data,
+        hubungi pengembang melalui
+        <a href="https://github.com/arthurlucky" target="_blank" rel="noopener noreferrer">GitHub arthurlucky</a>.
+        Untuk informasi umum tentang pemrosesan data, baca
+        <a href="privacy.html">Kebijakan Privasi</a>.
+      </p>
+
+      <hr>
+      <p class="small muted">
+        Permintaan penghapusan data diproses secara wajar dan sesuai hukum yang berlaku.
+      </p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Mirai. Dibuat oleh Arthur / arthurlucky.</span>
+      <span>
+        <a href="privacy.html">Privasi</a> ·
+        <a href="terms.html">Ketentuan</a> ·
+        <a href="legal.html">Legal</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

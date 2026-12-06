@@ -1,0 +1,17 @@
+{
+  "versionName": "0.1.19",
+  "versionCode": 19,
+  "tag": "build-19",
+  "package": "com.arthurlucky.mirai",
+  "minSdk": 24,
+  "size": 62687499,
+  "sha256": "731045b07258d0a5c75402809902d00755303311b82bb6daeb57ffc9f2bae021",
+  "publishedAt": "2026-12-06T09:34:57Z",
+  "apk": "https://github.com/arthurlucky/arthurlucky.github.io/releases/latest/download/mirai.apk",
+  "notes": [
+    "Pencarian lebih toleran terhadap spasi dan judul anime.",
+    "Pendaftaran akun memakai verifikasi email OTP 6 digit.",
+    "Profil, avatar, riwayat tontonan, koleksi, dan favorit tersinkron ke Supabase.",
+    "Perbaikan alur update APK dan penandatanganan rilis yang stabil."
+  ]
+}

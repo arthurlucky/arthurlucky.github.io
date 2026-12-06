@@ -1,8 +1,11 @@
-# Mirai — Legal Pages
+# Mirai — Website & Halaman Legal
 
-Halaman legal publik untuk aplikasi Android **Mirai**.
+Website publik untuk download APK **Mirai** dan halaman legal aplikasi Android.
 
-- Home / Pusat Legal: https://arthurlucky.github.io/
+- Home / Download: https://arthurlucky.github.io/
+- Detail download: https://arthurlucky.github.io/download.html
+- APK langsung: https://github.com/arthurlucky/arthurlucky.github.io/releases/latest/download/mirai.apk
+- Metadata versi: https://arthurlucky.github.io/downloads/version.json
 - Kebijakan Privasi: https://arthurlucky.github.io/privacy.html
 - Syarat Layanan: https://arthurlucky.github.io/terms.html
 - Catatan Hukum: https://arthurlucky.github.io/legal.html
@@ -14,29 +17,50 @@ Repo ini **publik** dan hanya berisi halaman statis. Jangan pernah menambahkan t
 
 Halaman dihosting dengan GitHub Pages dari branch `main`, folder root (`/`). File `.nojekyll` memastikan GitHub Pages menyajikan file statis tanpa pemrosesan Jekyll.
 
-## Cara update
+APK disimpan sebagai **release asset** di repo yang sama, bukan di dalam git. Link download memakai URL stabil:
+
+`https://github.com/arthurlucky/arthurlucky.github.io/releases/latest/download/mirai.apk`
+
+Jadi halaman tetap HTML statis di GitHub Pages, dan repo tidak membengkak oleh file APK 60 MB setiap build.
+
+## Cara update APK
+
+1. Build APK dari repo privat aplikasi.
+2. Buat release baru di repo ini (tag `mirai-20`, judul `Mirai 0.1.20`) dan upload asset dengan nama **`mirai.apk`**.
+3. Perbarui `downloads/version.json`:
+   - `versionName`
+   - `versionCode`
+   - `size` (byte)
+   - `sha256`
+   - `publishedAt`
+   - `notes` (array teks)
+4. Commit dan push hanya file kecil:
 
 ```bash
 cd arthurlucky.github.io
-# edit file HTML/CSS
-git add -A
-git commit -m "Update legal pages"
+git add downloads/version.json
+git commit -m "Update APK Mirai 0.1.20"
 git push origin main
 ```
 
-GitHub Pages biasanya memperbarui situs dalam 1–3 menit.
+`download.js` akan mengecek `downloads/version.json` setiap halaman dibuka. Link download memakai `?v=versionCode` supaya browser tidak memakai APK lama dari cache. GitHub Pages biasanya memperbarui situs dalam 1–3 menit.
+
+Nama asset harus tetap `mirai.apk` supaya URL `releases/latest/download/mirai.apk` selalu valid. Release lama tidak perlu dihapus.
 
 ## Konfigurasi login email + Supabase
 
-Aplikasi Mirai memakai **email + kata sandi** melalui Supabase Auth. Tidak ada Google OAuth,
+Aplikasi Mirai memakai **email + kata sandi** melalui Supabase Auth. Pendaftaran wajib
+diverifikasi dengan **kode OTP 6 digit** yang dikirim ke email. Tidak ada Google OAuth,
 tidak perlu Google Cloud, dan tidak perlu verifikasi domain.
 
 ### 1. Supabase → Authentication → Providers → Email
 
 - Aktifkan **Email provider**.
-- Untuk login langsung tanpa email konfirmasi, matikan **Confirm email**.
-- Kalau **Confirm email** tetap aktif, pengguna harus membuka link konfirmasi sebelum masuk.
-  Email bawaan Supabase punya batas pengiriman; atur SMTP sendiri untuk produksi.
+- Aktifkan **Confirm email** agar OTP wajib sebelum akun bisa masuk.
+- Atur **custom SMTP** (contoh Gmail: `smtp.gmail.com:465`) untuk produksi.
+- Gunakan template konfirmasi yang memuat `{{ .Token }}` supaya email berisi kode 6 digit,
+  bukan tautan.
+- Atur masa berlaku OTP sekitar 900 detik (15 menit).
 
 ### 2. Supabase → Authentication → URL Configuration
 
@@ -53,9 +77,8 @@ Jalankan `supabase/schema.sql` dari repo aplikasi. File itu membuat tabel `profi
 
 ### 4. Tes
 
-Buka aplikasi, pilih tab **Daftar**, lalu isi nama, email, dan kata sandi. Kalau
-**Confirm email** dimatikan, akun langsung aktif. Kalau aktif, cek inbox lalu klik
-link konfirmasi sebelum masuk.
+Buka aplikasi, pilih tab **Daftar**, lalu isi nama, email, dan kata sandi. Aplikasi akan
+menampilkan layar OTP. Buka email, masukkan kode 6 digit, lalu akun aktif dan bisa login.
 
 ## Catatan keamanan
 

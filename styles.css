@@ -414,6 +414,210 @@ td {
   font-size: 12.5px;
 }
 
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #1d0b04;
+  box-shadow: 0 12px 30px rgba(255, 90, 31, 0.25);
+}
+
+.btn-primary:hover {
+  background: #ff7444;
+}
+
+.btn-ghost {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.version-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.version-line strong {
+  color: var(--text);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 4px rgba(61, 220, 151, 0.12);
+}
+
+.download-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 22px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(255, 90, 31, 0.09), rgba(255, 255, 255, 0.015)),
+    var(--bg-soft);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+}
+
+.download-main h2 {
+  margin: 14px 0 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.download-sub {
+  margin: 10px 0 0;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(61, 220, 151, 0.24);
+  background: rgba(61, 220, 151, 0.1);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status[data-state="loading"] {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--dim);
+}
+
+.status[data-state="error"] {
+  border-color: rgba(255, 84, 112, 0.3);
+  background: rgba(255, 84, 112, 0.1);
+  color: var(--danger);
+}
+
+.download-side {
+  display: flex;
+  align-items: center;
+}
+
+.meta-list {
+  width: 100%;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.meta-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.meta-list > div:last-child {
+  border-bottom: 0;
+  align-items: flex-start;
+}
+
+.meta-list dt {
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meta-list dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.checksum {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.split .prose h2:first-child {
+  margin-top: 0;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.steps li {
+  color: #d5d5db;
+  font-size: 14.5px;
+}
+
+.steps li + li {
+  margin-top: 10px;
+}
+
 @media (max-width: 720px) {
   .topbar-inner {
     min-height: 62px;
@@ -448,8 +652,15 @@ td {
     border-radius: 20px;
   }
 
-  .grid {
+  .grid,
+  .split,
+  .download-panel {
     grid-template-columns: 1fr;
+  }
+
+  .download-panel {
+    padding: 22px;
+    border-radius: 20px;
   }
 
   .prose {

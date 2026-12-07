@@ -40,9 +40,9 @@
     <section class="download-panel" aria-label="Info download">
       <div class="download-main">
         <div class="status" data-update-status data-state="loading" role="status" aria-live="polite">Memeriksa update…</div>
-        <h2>Versi <span data-version>0.1.24</span></h2>
+        <h2>Versi <span data-version>0.1.25</span></h2>
         <p class="download-sub">
-          Build <span data-version-code>24</span>
+          Build <span data-version-code>25</span>
           · <span data-date>7 Desember 2026</span>
           · <span data-size>50,8 MB</span>
           · Android 7.0+
@@ -80,7 +80,7 @@
           </div>
           <div>
             <dt>SHA-256</dt>
-            <dd><code class="checksum" data-sha>e77dba488bc2221ef23d5a26f43872bcf3b22ed43c92f371d3b97696587bdf40</code></dd>
+            <dd><code class="checksum" data-sha>dfdf8d9d1e3afb475df4b909ab3da3aa77fc943597be2de0307c05a020c292d3</code></dd>
           </div>
         </dl>
       </div>
@@ -106,11 +106,11 @@
       <article class="prose">
         <h2>Yang baru di build ini</h2>
         <ul data-notes>
-          <li>Banner video admin kini diunggah ke Catbox: durasi bebas, maks. file 200 MB, diputar loop tanpa suara di profil.</li>
-          <li>Error Bucket not found saat upload banner diperbaiki; banner baru tidak lagi memakai Supabase Storage.</li>
-          <li>Jika tabel profile_banners belum ada, panel admin menampilkan tombol Buka SQL Editor dan Salin SQL.</li>
-          <li>Pilihan server disimpan per kategori: Anime tetap Server 3 dan Donghua tetap Auto saat berpindah tab.</li>
-          <li>Server 3 khusus anime (anime-indo.lol), nama sumber Server 1/2/3, dan base URL bisa diatur admin.</li>
+          <li>Optimasi feed cache dan player gestures untuk performa lebih baik.</li>
+          <li>Tabel profile_banners sudah dibuat di Supabase; banner video admin langsung bisa digunakan.</li>
+          <li>Panel Background sekarang mendeteksi tabel dan menampilkan setup card jika belum ada.</li>
+          <li>Catbox uploader untuk video tanpa batas durasi (maks. 200 MB).</li>
+          <li>Server 3 AnimeIndo default untuk Anime, pilihan disimpan per kategori.</li>
           <li>Pencarian, OTP email 6 digit, dan sinkronisasi Supabase tetap aktif.</li>
         </ul>
         <h2>Butuh bantuan?</h2>

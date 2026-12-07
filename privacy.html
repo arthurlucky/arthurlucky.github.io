@@ -41,9 +41,9 @@
       </p>
 
       <div class="note">
-        <strong>Ringkasan:</strong> Kami memakai akun email dan kata sandi untuk membuat akun,
-        menyimpan profil dan data tontonan di Supabase agar bisa tersinkron, dan tidak menjual
-        data pengguna. Kamu dapat meminta penghapusan data melalui halaman
+        <strong>Ringkasan:</strong> Kami memakai akun email dan kata sandi dengan verifikasi OTP
+        6 digit untuk membuat akun, menyimpan profil dan data tontonan di Supabase agar bisa
+        tersinkron, dan tidak menjual data pengguna. Kamu dapat meminta penghapusan data melalui halaman
         <a href="data-deletion.html">Penghapusan Data</a>.
       </div>
 
@@ -104,9 +104,10 @@
       <p>
         Mirai menggunakan <strong>Supabase Auth</strong> untuk autentikasi dengan email dan kata
         sandi. Saat kamu mendaftar, kamu memberikan nama tampilan, alamat email, dan kata sandi.
-        Kata sandi diproses oleh Supabase dan tidak disimpan sebagai teks polos di aplikasi.
-        Kami menggunakan data akun hanya untuk membuat dan mengelola akun Mirai, menampilkan
-        profil, dan menghubungkan data cloud milikmu.
+        Pendaftaran wajib diverifikasi dengan <strong>kode OTP 6 digit</strong> yang dikirim ke
+        emailmu. Kata sandi dan kode OTP diproses oleh Supabase dan tidak disimpan sebagai teks
+        polos di aplikasi. Kami menggunakan data akun hanya untuk membuat dan mengelola akun
+        Mirai, menampilkan profil, dan menghubungkan data cloud milikmu.
       </p>
       <p>
         Kami tidak meminta akses ke Gmail, Google Drive, kontak, atau layanan Google lainnya.

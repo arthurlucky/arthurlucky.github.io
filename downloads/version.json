@@ -1,20 +1,20 @@
 {
-  "versionName": "0.1.23",
-  "versionCode": 2023,
-  "build": 23,
-  "tag": "build-23",
+  "versionName": "0.1.24",
+  "versionCode": 2024,
+  "build": 24,
+  "tag": "build-24",
   "package": "com.arthurlucky.mirai",
   "minSdk": 24,
-  "size": 50056034,
-  "sha256": "a118e00f870ed531bcbfbadf3d1c4ba07773588971bf520d68d9b12122719d57",
-  "publishedAt": "2026-12-07T03:55:44Z",
+  "size": 50784542,
+  "sha256": "e77dba488bc2221ef23d5a26f43872bcf3b22ed43c92f371d3b97696587bdf40",
+  "publishedAt": "2026-12-07T04:39:42Z",
   "apk": "downloads/mirai.apk",
   "notes": [
+    "Banner video admin kini diunggah ke Catbox: durasi bebas, maks. file 200 MB, diputar loop tanpa suara di profil.",
+    "Error Bucket not found saat upload banner diperbaiki; banner baru tidak lagi memakai Supabase Storage.",
+    "Jika tabel profile_banners belum ada, panel admin menampilkan tombol Buka SQL Editor dan Salin SQL.",
     "Pilihan server disimpan per kategori: Anime tetap Server 3 dan Donghua tetap Auto saat berpindah tab.",
-    "Server 3 khusus anime (anime-indo.lol) dan menjadi pilihan default untuk Anime.",
-    "Nama sumber kini Server 1, Server 2, dan Server 3; base URL Server 3 bisa diatur admin dari aplikasi.",
-    "Server 3 otomatis disembunyikan untuk Donghua; mode Auto tetap tersedia.",
-    "Pencarian, OTP email 6 digit, dan sinkronisasi Supabase tetap aktif.",
-    "APK arm64-v8a sekitar 50 MB; varian 32-bit tersedia di aset rilis."
+    "Server 3 khusus anime (anime-indo.lol), nama sumber Server 1/2/3, dan base URL bisa diatur admin.",
+    "Pencarian, OTP email 6 digit, dan sinkronisasi Supabase tetap aktif."
   ]
 }

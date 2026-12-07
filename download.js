@@ -31,8 +31,9 @@
   };
 
   const applyVersion = (version) => {
+    const build = version.build || version.versionCode;
     setText("[data-version]", version.versionName);
-    setText("[data-version-code]", version.versionCode);
+    setText("[data-version-code]", build);
     setText("[data-size]", formatBytes(version.size));
     setText("[data-date]", formatDate(version.publishedAt));
     setText("[data-sha]", version.sha256);
@@ -55,7 +56,7 @@
       });
     }
 
-    setStatus(`Terbaru: ${version.versionName} · build ${version.versionCode}`, "ok");
+    setStatus(`Terbaru: ${version.versionName} · build ${build}`, "ok");
 
     const checked = document.querySelector("[data-checked]");
     if (checked) {

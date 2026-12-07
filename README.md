@@ -25,7 +25,8 @@ APK disimpan di `downloads/mirai.apk`, jadi tombol download mengarah ke file yan
 2. Timpa `downloads/mirai.apk` dengan APK baru.
 3. Perbarui `downloads/version.json`:
    - `versionName`
-   - `versionCode`
+   - `versionCode` (versionCode APK arm64, saat ini memakai offset split-per-abi)
+   - `build` (nomor build yang ditampilkan di halaman)
    - `size` (byte)
    - `sha256`
    - `publishedAt`
@@ -41,7 +42,9 @@ git push origin main
 
 `download.js` akan mengecek `downloads/version.json` setiap halaman dibuka. Link download memakai `?v=versionCode` supaya browser tidak memakai APK lama dari cache. GitHub Pages biasanya memperbarui situs dalam 1–3 menit.
 
-Batas GitHub Pages: file maksimal 100 MB dan total situs maksimal 1 GB. APK Mirai sekitar 60 MB, jadi masih aman. Jangan menyimpan banyak versi APK sekaligus di repo; cukup satu file `downloads/mirai.apk`.
+Batas GitHub Pages: file maksimal 100 MB dan total situs maksimal 1 GB. APK Mirai sekitar 50–70 MB, jadi masih aman. Jangan menyimpan banyak versi APK sekaligus di repo; cukup satu file `downloads/mirai.apk`.
+
+APK utama adalah varian **arm64-v8a** (mayoritas HP Android modern). Build juga menghasilkan varian `armeabi-v7a` untuk perangkat 32-bit; varian itu tersedia sebagai aset rilis di repo privat.
 
 ## Konfigurasi login email + Supabase
 

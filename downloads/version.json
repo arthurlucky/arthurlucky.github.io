@@ -1,17 +1,19 @@
 {
-  "versionName": "0.1.19",
-  "versionCode": 19,
-  "tag": "build-19",
+  "versionName": "0.1.22",
+  "versionCode": 2022,
+  "build": 22,
+  "tag": "build-22",
   "package": "com.arthurlucky.mirai",
   "minSdk": 24,
-  "size": 62687499,
-  "sha256": "731045b07258d0a5c75402809902d00755303311b82bb6daeb57ffc9f2bae021",
-  "publishedAt": "2026-12-06T09:34:57Z",
+  "size": 50056034,
+  "sha256": "cd90e7d646880d0b47e8079d08150ec1879efbf85267cbc775f9f4316bbab1c0",
+  "publishedAt": "2026-12-07T03:06:18Z",
   "apk": "downloads/mirai.apk",
   "notes": [
-    "Pencarian lebih toleran terhadap spasi dan judul anime.",
-    "Pendaftaran akun memakai verifikasi email OTP 6 digit.",
-    "Profil, avatar, riwayat tontonan, koleksi, dan favorit tersinkron ke Supabase.",
-    "Perbaikan alur update APK dan penandatanganan rilis yang stabil."
+    "Server 3 khusus anime (anime-indo.lol) dan menjadi pilihan default untuk Anime.",
+    "Nama sumber kini Server 1, Server 2, dan Server 3; base URL Server 3 bisa diatur admin dari aplikasi.",
+    "Server 3 otomatis disembunyikan untuk Donghua; mode Auto tetap tersedia.",
+    "Pencarian lebih toleran terhadap spasi dan judul, OTP email 6 digit, serta sinkronisasi Supabase tetap aktif.",
+    "APK dipisah per ABI; file utama untuk arm64-v8a berukuran sekitar 50 MB."
   ]
 }

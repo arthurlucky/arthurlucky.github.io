@@ -1,20 +1,20 @@
 {
-  "versionName": "0.1.25",
-  "versionCode": 2025,
-  "build": 25,
-  "tag": "build-25",
+  "versionName": "0.1.29",
+  "versionCode": 2029,
+  "build": 29,
+  "tag": "build-29",
   "package": "com.arthurlucky.mirai",
   "minSdk": 24,
-  "size": 50850978,
-  "sha256": "dfdf8d9d1e3afb475df4b909ab3da3aa77fc943597be2de0307c05a020c292d3",
-  "publishedAt": "2026-12-07T09:31:36Z",
+  "size": 52086235,
+  "sha256": "6e22aea94187f5a563011361ffa108d94620cc9e4260448f5b1915a135e26909",
+  "publishedAt": "2026-12-08T01:31:39Z",
   "apk": "downloads/mirai.apk",
   "notes": [
-    "Optimasi feed cache dan player gestures untuk performa lebih baik.",
-    "Tabel profile_banners sudah dibuat di Supabase; banner video admin langsung bisa digunakan.",
-    "Panel Background sekarang mendeteksi tabel dan menampilkan setup card jika belum ada.",
-    "Catbox uploader untuk video tanpa batas durasi (maks. 200 MB).",
-    "Server 3 AnimeIndo default untuk Anime, pilihan disimpan per kategori.",
-    "Pencarian, OTP email 6 digit, dan sinkronisasi Supabase tetap aktif."
+    "Halaman Mirai AI: chat dengan identitas AI Mirai, asisten paling setia untuk kamu.",
+    "Tool katalog anime/donghua dengan poster, jumlah episode, rating, dan kartu yang bisa dibuka.",
+    "Tool riwayat tontonan read-only dan web search (Tavily opsional, fallback DuckDuckGo tanpa key).",
+    "Animasi status saat tool dipakai, plus panduan mengambil Groq/Tavily API key di Pengaturan.",
+    "API key pengguna hanya tersimpan terenkripsi di perangkat (Android Keystore), tidak di Supabase.",
+    "Build CI kini melewati unit test secara default; tes tetap bisa dijalankan manual dari Actions."
   ]
 }

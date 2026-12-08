@@ -1,20 +1,19 @@
 {
-  "versionName": "0.1.29",
-  "versionCode": 2029,
-  "build": 29,
-  "tag": "build-29",
+  "versionName": "0.1.31",
+  "versionCode": 31,
+  "build": 31,
+  "tag": "build-31",
   "package": "com.arthurlucky.mirai",
   "minSdk": 24,
   "size": 52086235,
-  "sha256": "6e22aea94187f5a563011361ffa108d94620cc9e4260448f5b1915a135e26909",
-  "publishedAt": "2026-12-08T01:31:39Z",
-  "apk": "downloads/mirai.apk",
+  "sha256": "b7550d1ddf6257b4c9aca017272fe4f7e04aa6a02e2a63e19c94477037923060",
+  "publishedAt": "2026-12-08T02:19:56Z",
+  "apk": "https://github.com/arthurlucky/mirai-releases/releases/download/build-31/mirai-31.apk",
   "notes": [
-    "Halaman Mirai AI: chat dengan identitas AI Mirai, asisten paling setia untuk kamu.",
-    "Tool katalog anime/donghua dengan poster, jumlah episode, rating, dan kartu yang bisa dibuka.",
-    "Tool riwayat tontonan read-only dan web search (Tavily opsional, fallback DuckDuckGo tanpa key).",
-    "Animasi status saat tool dipakai, plus panduan mengambil Groq/Tavily API key di Pengaturan.",
-    "API key pengguna hanya tersimpan terenkripsi di perangkat (Android Keystore), tidak di Supabase.",
-    "Build CI kini melewati unit test secara default; tes tetap bisa dijalankan manual dari Actions."
+    "Pilihan resolusi cepat 360p, 480p, dan 1080p di pemutar: Mirai otomatis memilih server yang mendukung.",
+    "Pemberitahuan update di aplikasi plus menu Pengaturan > Cek update terbaru.",
+    "Mirai AI kini mendukung Groq dan OpenRouter; ambil daftar model gratis langsung dari penyedia.",
+    "Kredit pembuat: Arthur Lucky.",
+    "Perbaikan stabilitas dan peningkatan performa."
   ]
 }

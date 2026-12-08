@@ -4,8 +4,8 @@ Website publik untuk download APK **Mirai** dan halaman legal aplikasi Android.
 
 - Home / Download: https://arthurlucky.github.io/
 - Detail download: https://arthurlucky.github.io/download.html
-- APK langsung: https://arthurlucky.github.io/downloads/mirai.apk
-- Metadata versi: https://arthurlucky.github.io/downloads/version.json
+- Rilis APK resmi: https://github.com/arthurlucky/mirai-releases/releases/latest
+- Metadata versi: https://github.com/arthurlucky/mirai-releases/releases/latest/download/version.json
 - Kebijakan Privasi: https://arthurlucky.github.io/privacy.html
 - Syarat Layanan: https://arthurlucky.github.io/terms.html
 - Catatan Hukum: https://arthurlucky.github.io/legal.html
@@ -15,36 +15,25 @@ Repo ini **publik** dan hanya berisi halaman statis. Jangan pernah menambahkan t
 
 ## Hosting
 
-Halaman dan APK dihosting langsung dengan GitHub Pages dari branch `main`, folder root (`/`). File `.nojekyll` memastikan GitHub Pages menyajikan file statis tanpa pemrosesan Jekyll.
+Halaman statis dihosting dengan GitHub Pages dari branch `main`, folder root (`/`). File `.nojekyll` memastikan GitHub Pages menyajikan file statis tanpa pemrosesan Jekyll.
 
-APK disimpan di `downloads/mirai.apk`, jadi tombol download mengarah ke file yang sama dengan halaman. Tidak ada API, token, atau release asset yang perlu diurus.
+**APK tidak disimpan di repo website ini.** APK dan metadata rilis berada di repo publik terpisah:
+
+- Repo rilis (hanya APK): https://github.com/arthurlucky/mirai-releases
+- Repo source aplikasi tetap **privat**.
+
+`download.js` mengambil rilis terbaru lewat GitHub API (mendukung CORS), lalu mengarahkan tombol download ke aset APK di release tersebut. Kalau API tidak bisa diakses, halaman memakai cadangan `downloads/version.json` yang juga menunjuk ke rilis publik.
 
 ## Cara update APK
 
-1. Build APK dari repo privat aplikasi.
-2. Timpa `downloads/mirai.apk` dengan APK baru.
-3. Perbarui `downloads/version.json`:
-   - `versionName`
-   - `versionCode` (versionCode APK arm64, saat ini memakai offset split-per-abi)
-   - `build` (nomor build yang ditampilkan di halaman)
-   - `size` (byte)
-   - `sha256`
-   - `publishedAt`
-   - `notes` (array teks)
-4. Commit dan push:
+Tidak ada langkah manual di repo website. Alur rilis:
 
-```bash
-cd arthurlucky.github.io
-git add downloads/mirai.apk downloads/version.json
-git commit -m "Update APK Mirai 0.1.20"
-git push origin main
-```
+1. Push ke repo privat `arthurlucky/mirai` (branch `main`).
+2. GitHub Actions membangun APK, membuat release di repo privat, lalu mem-publish release yang sama ke `arthurlucky/mirai-releases` (butuh secret `RELEASES_TOKEN`).
+3. Website otomatis menampilkan build terbaru karena membaca release publik.
+4. Aplikasi yang sudah terpasang mengecek `version.json` dan menawarkan update.
 
-`download.js` akan mengecek `downloads/version.json` setiap halaman dibuka. Link download memakai `?v=versionCode` supaya browser tidak memakai APK lama dari cache. GitHub Pages biasanya memperbarui situs dalam 1–3 menit.
-
-Batas GitHub Pages: file maksimal 100 MB dan total situs maksimal 1 GB. APK Mirai sekitar 50–70 MB, jadi masih aman. Jangan menyimpan banyak versi APK sekaligus di repo; cukup satu file `downloads/mirai.apk`.
-
-APK utama adalah varian **arm64-v8a** (mayoritas HP Android modern). Build juga menghasilkan varian `armeabi-v7a` untuk perangkat 32-bit; varian itu tersedia sebagai aset rilis di repo privat.
+File `downloads/version.json` hanyalah cadangan darurat. Isinya boleh diperbarui sesekali, tetapi bukan bagian wajib dari alur rilis.
 
 ## Konfigurasi login email + Supabase
 
